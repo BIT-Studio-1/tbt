@@ -1328,6 +1328,9 @@ namespace PB
                                 case 3:
                                     inRoulette = false;
                                     break;
+                                default:
+                                    Console.WriteLine("Invalid choice");
+                                    break;
                             }
                         }
                         break;
@@ -1672,6 +1675,9 @@ namespace PB
                                                 playerturn = false;
                                                 playerleft = true;
                                                 break;
+                                            default:
+                                                Console.WriteLine("Invalid choice");
+                                                break;
 
                                         }
                                     }
@@ -1748,6 +1754,9 @@ namespace PB
                                 case 2:
                                     inBlackjack = false;
                                     break;
+                                default:
+                                    Console.WriteLine("Invalid choice");
+                                    break;
                             }
 
 
@@ -1759,6 +1768,9 @@ namespace PB
                         inCasino = false;
                         Console.Clear();
                         Yard();
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice");
                         break;
                 }
             }
