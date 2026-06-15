@@ -2392,6 +2392,10 @@ namespace PB
                 case 2:
                     Environment.Exit(0);
                     break;
+                default:
+                    Console.WriteLine("Invalid choice");
+                    Win(); 
+                    break;
             }
         }
     }
