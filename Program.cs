@@ -1075,7 +1075,9 @@ namespace PB
                 Thread.Sleep(100);
                 Console.WriteLine("2:\tBlackjack");
                 Thread.Sleep(100);
-                Console.WriteLine("3:\tBack to the Yard");
+                Console.WriteLine("3:\tRide The Bus");
+                Thread.Sleep(100);
+                Console.WriteLine("4:\tBack to the Yard");
                 action = Convert.ToInt32(Console.ReadLine());
                 switch (action)
                 {
@@ -1765,6 +1767,8 @@ namespace PB
                         break;
 
                     case 3:
+                        break;
+                    case 4:
                         inCasino = false;
                         Console.Clear();
                         Yard();
