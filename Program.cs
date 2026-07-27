@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Data;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading;
 using System.Xml.Serialization;
+using System.Diagnostics;
 
 
 
@@ -10,7 +12,6 @@ namespace PB
 {
     internal class Program
     {
-
         static bool flowers = false;
         static bool screwdriver = false;
         static bool shiv = false;
@@ -20,11 +21,21 @@ namespace PB
         static bool inmate = true;
         static bool cross = false;
 
+        [DllImport("kernel32.dll", ExactSpelling = true)]
+        private static extern IntPtr GetConsoleWindow();
+
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        private const int SW_MAXIMIZE = 3;
+
         // =========================
         // MAIN ENTRY POINT
         // =========================
         static void Main(string[] args)
         {
+            IntPtr handle = GetConsoleWindow();
+            ShowWindow(handle, SW_MAXIMIZE);
             MainMenu();
         }
 
@@ -2397,6 +2408,10 @@ namespace PB
                     Win(); 
                     break;
             }
+        }
+        static void FullScreen()
+        {
+
         }
     }
 }
