@@ -413,139 +413,30 @@ namespace PB
 
         public static void Pray()
         {
-            TypeText("You put on the pendant and kneel on the cold stone floor.");
-            TypeText("Closing your eyes, you begin to pray...");
-
+            TypeText("You put on the pendent and kneel on the ground");
             Thread.Sleep(1000);
-
-            for (int i = 0; i < 3; i++)
-            {
-                TypeText("..............");
-                Thread.Sleep(1000);
-            }
-
-            // Earthquake
-            Console.Beep(200, 300);
-            Console.Beep(180, 300);
-            Console.Beep(160, 500);
-
-            TypeText("Suddenly, the ground begins to shake!");
-            TypeText("Cracks spread across the prison walls!");
-
-            Thread.Sleep(1500);
-
-            Console.Beep(100, 1000);
-
-            TypeText("A blinding light erupts from above!");
-
+            TypeText("You close your eyes on starting praying a way out of this horrible prison");
+            Thread.Sleep(1000);
+            TypeText("..............");
+            Thread.Sleep(1000);
+            TypeText("..............");
+            Thread.Sleep(1000);
+            TypeText("..............");
             Thread.Sleep(2000);
-
-            // Jesus descending animation
-            string[] frames =
-            {
-@"
-                 ✨
-                ☁☁☁
-                  O
-                 /|\
-                 / \
-",
-
-@"
-                 
-                 ✨
-                ☁☁☁
-                  O
-                 /|\
-                 / \
-",
-
-@"
-                 
-                 
-                 ✨
-                ☁☁☁
-                  O
-                 /|\
-                 / \
-",
-
-@"
-                 
-                 
-                 
-                 ✨
-                ☁☁☁
-                  O
-                 /|\
-                 / \
-",
-
-@"
-                 
-                 
-                 
-                 
-                 ✨
-                ☁☁☁
-                  O
-                 /|\
-                 / \
-"
-    };
-
-            foreach (string frame in frames)
-            {
-                Console.Clear();
-                Console.WriteLine(frame);
-
-                Console.Beep(900, 150);
-
-                Thread.Sleep(700);
-            }
-
-            Console.Clear();
-
-            // Heavenly fanfare
-            Console.Beep(523, 250); // C
-            Console.Beep(659, 250); // E
-            Console.Beep(784, 500); // G
-            Console.Beep(1046, 1000); // High C
-
-            TypeText("You shield your eyes from the brilliance.");
-            TypeText("A figure emerges from the light...");
-            Thread.Sleep(1500);
-
-            TypeText("It is Jesus Christ.");
-
+            TypeText("Suddenly, you feel a huge quake surrounding your cell");
             Thread.Sleep(1000);
-
-            TypeText("\"Do not be afraid,\" He says.");
-            TypeText("\"Your prayers have been heard.\"");
-
-            Console.Beep(1200, 500);
-
-            TypeText("The chains around your wrists shatter.");
-            TypeText("The prison doors burst open.");
-            TypeText("The darkness flees from His presence.");
-
-            Thread.Sleep(1500);
-
-            TypeText("Jesus extends His hand.");
-
+            TypeText("You see the roof of your cell collapse, a bright light errupts from it");
             Thread.Sleep(1000);
-
-            TypeText("You take it.");
-
-            Console.Beep(1500, 800);
-
-            TypeText("A warm peace fills your heart.");
-            TypeText("You begin to rise into the sky.");
-            TypeText("Far below, the prison collapses into ruins.");
-            TypeText("You have been set free.");
-
+            TypeText("You squint your eyes in reaction, but in the bright light, you see something you would have never expected before...");
             Thread.Sleep(1000);
-
+            TypeText("It's Jesus");
+            Thread.Sleep(1000);
+            TypeText("He extends his hand out to you, responding to your dire need");
+            Thread.Sleep(1000);
+            TypeText("You take his hand, as he lifts you into the sky");
+            Thread.Sleep(1000);
+            TypeText("In that moment, you realise that Jesus is helping you escape prison.");
+            Thread.Sleep(500);
             Win();
         }
         public static void Bed()
