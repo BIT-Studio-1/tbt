@@ -525,7 +525,9 @@ namespace PB
                         {
                             TypeText("You unscrew the screws from the toilet.");
                             Console.WriteLine();
+                            Thread.Sleep(1000);
                             TypeText("You remove the toilet from the wall to see a hole that leads to behind the cell.");
+                            Thread.Sleep(1000);
                             Console.WriteLine();
                             TypeText("Inside, you see a ladder that seems to lead to the roof.");
                             Thread.Sleep(100);
@@ -545,6 +547,7 @@ namespace PB
                                     case 2:
                                         invalidInput = false;
                                         TypeText("You go back to your cell and screw the toilet back to the wall");
+                                        Thread.Sleep(1000);
                                         Look();
                                         break;
                                     default:
@@ -629,7 +632,9 @@ namespace PB
                                         if (shiv != true)
                                         {
                                             TypeText("You walk up to the inmate and take a swing. He bashes you on the skull, instantly killing you.");
+                                            Thread.Sleep(1000);
                                             TypeText("You are dead. Sending back to Yard.");
+                                            Thread.Sleep(500);
 
                                             string[] frames =
                                             {
@@ -647,15 +652,17 @@ namespace PB
 
                                                 Thread.Sleep(500);
                                             }
-
+                                            Thread.Sleep(1000);
                                             Death();
                                         }
                                         if (shiv == true)
                                         {
                                             TypeText("You walk up to the inmate and take a swing with your shiv. He falls to the ground. Dropping a screwdriver.");
+                                            Thread.Sleep(1000);
                                             TypeText("You pick it up.");
                                             screwdriver = true;
                                             inmate = false;
+                                            Thread.Sleep(500);
                                             Cell();
                                         }
                                         break;
@@ -727,6 +734,7 @@ namespace PB
                     case 1:
                         invalidInputCheck = false;
                         TypeText("You walk over to the garden and pick some flowers");
+                        Thread.Sleep(500);
                         flowers = true;
                         break;
                     case 2:
@@ -737,6 +745,7 @@ namespace PB
                     case 3:
                         invalidInputCheck = false;
                         TypeText("You go to check out the gym and work out");
+                          Thread.Sleep(400);
                         TypeText("You gained 1 strentgh");
                         strength++;
                         break;
@@ -1913,6 +1922,7 @@ namespace PB
         {
             Console.Clear();
             TypeText("You start running and get ready to jump to the other building but your foot slips and you fall, spliting your head open");
+              Thread.Sleep(1000);
             Console.WriteLine("");
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("  ________                        ________                     \r\n /  _____/_____    _____   ____   \\_____  \\___  __ ___________ \r\n/   \\  ___\\__  \\  /     \\_/ __ \\   /   |   \\  \\/ // __ \\_  __ \\\r\n\\    \\_\\  \\/ __ \\|  Y Y  \\  ___/  /    |    \\   /\\  ___/|  | \\/\r\n \\______  (____  /__|_|  /\\___  > \\_______  /\\_/  \\___  >__|   \r\n        \\/     \\/      \\/     \\/          \\/          \\/       ");
@@ -2010,11 +2020,13 @@ namespace PB
                         if (strength > 7)
                         {
                             TypeText("Your strength was high enough to make it through");
+                            Thread.Sleep(1000);
                             Win();
                         }
                         else
                         {
                             TypeText("You were not strong enough to make it through.");
+                            Thread.Sleep(500);
                             Death();
                             Roof();
                         }
@@ -2022,6 +2034,7 @@ namespace PB
                     case 2:
                         invalidInputCheck = false;
                         TypeText("You rush through the barbed wire, cutting yourself. You bleed out.");
+                        Thread.Sleep(1000);
                         Death();
                         Roof();
                         break;
@@ -2159,6 +2172,7 @@ namespace PB
                     {
                         invalidInputCheck = false;
                         TypeText("You pick up the soap");
+                        Thread.Sleep(5000);
                         soap = true;
                         Showers();
                     }
@@ -2171,6 +2185,7 @@ namespace PB
                 {
                     invalidInputCheck = false;
                     TypeText("You take a shower and feel clean.");
+                    Thread.Sleep(500);
                     Showers();
                 }
                 else if (cellchoice == 3)
@@ -2210,6 +2225,7 @@ namespace PB
                     {
                         Console.WriteLine();
                         Console.WriteLine("This proccess will reset your game, would you like to continue?");
+                        Thread.Sleep(300);
                         Console.WriteLine("1. Yes");
                         Console.WriteLine("2. No");
                         int action2 = Convert.ToInt32(Console.ReadLine());
