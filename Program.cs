@@ -254,24 +254,36 @@ namespace PB
         {
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("Enable fullscreen? 1 - yes, 2 - no");
-            int choice = Convert.ToInt32(Console.ReadLine());
-            switch (choice)
+            Console.WriteLine("1: Toggle fullscreen");
+            Console.WriteLine("0: Return to menu");
+            bool options = true;
+            while (options)
             {
-                case 1:
-                    FullScreen();
-                    fullscreen = true;
-                    break;
-                case 2:
-                    break;
+                int choice = Convert.ToInt32(Console.ReadLine());
+                switch (choice)
+                {
+                    case 1:
+                        if (fullscreen)
+                        {
+                            UnFullScreen();
+                            fullscreen = false;
+                        }
+                        else
+                        {
+                            FullScreen();
+                            fullscreen = true;
+                        }
+                            break;
+                    case 0:
+                        options = false;
+                        break;
 
-                default:
-                    Console.WriteLine("Invalid Input");
-                    break;             
+                    default:
+                        Console.WriteLine("Invalid Input");
+                        break;
+                }
             }
-            Console.WriteLine("Press Enter to return to the Main Menu.");
-            Console.ResetColor();
-            Console.ReadLine();
+            
             MainMenu();
         }
 
@@ -2478,6 +2490,31 @@ namespace PB
             static extern bool MoveWindow(IntPtr hWnd, int x, int y, int nWidth, int nHeight, bool bRepaint);
             // Constants for the ShowWindow function
             const int SW_MAXIMIZE = 3;
+            // Get the handle of the console window
+            IntPtr consoleWindowHandle = GetForegroundWindow();
+            // Maximize the console window
+            ShowWindow(consoleWindowHandle, SW_MAXIMIZE);
+            // Get the screen size
+            Rect screenRect;
+            GetWindowRect(consoleWindowHandle, out screenRect);
+            // Resize and reposition the console window to fill the screen
+            int width = screenRect.Right - screenRect.Left;
+            int height = screenRect.Bottom - screenRect.Top;
+            MoveWindow(consoleWindowHandle, screenRect.Left, screenRect.Top, width, height, true);
+        }
+        static void UnFullScreen()
+        {
+            // Import the necessary functions from user32.dll
+            [DllImport("user32.dll")]
+            static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")]
+            static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+            [DllImport("user32.dll")]
+            static extern bool GetWindowRect(IntPtr hWnd, out Rect lpRect);
+            [DllImport("user32.dll")]
+            static extern bool MoveWindow(IntPtr hWnd, int x, int y, int nWidth, int nHeight, bool bRepaint);
+            // Constants for the ShowWindow function
+            const int SW_MAXIMIZE = 1;
             // Get the handle of the console window
             IntPtr consoleWindowHandle = GetForegroundWindow();
             // Maximize the console window
