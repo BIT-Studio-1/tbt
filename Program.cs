@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading;
 using System.Xml.Serialization;
@@ -10,7 +11,7 @@ namespace PB
 {
     internal class Program
     {
-
+        static bool fullscreen = false;
         static bool flowers = false;
         static bool screwdriver = false;
         static bool shiv = false;
@@ -25,6 +26,7 @@ namespace PB
         // =========================
         static void Main(string[] args)
         {
+            //FullScreen();
             MainMenu();
         }
 
@@ -45,6 +47,26 @@ namespace PB
               " ▒▒▒▒▒        ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒     ▒▒▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒"
             };
 
+            string[] title2 =
+            {
+              " ███████████  ███████████   █████  █████████     ███████    ██████   █████  ",
+              "▒▒███▒▒▒▒▒███▒▒███▒▒▒▒▒███ ▒▒███  ███▒▒▒▒▒███  ███▒▒▒▒▒███ ▒▒██████ ▒▒███   ",
+              " ▒███    ▒███ ▒███    ▒███  ▒███ ▒███    ▒▒▒  ███     ▒▒███ ▒███▒███ ▒███   ",
+              " ▒██████████  ▒██████████   ▒███ ▒▒█████████ ▒███      ▒███ ▒███▒▒███▒███   ",
+              " ▒███▒▒▒▒▒▒   ▒███▒▒▒▒▒███  ▒███  ▒▒▒▒▒▒▒▒███▒███      ▒███ ▒███ ▒▒██████   ",
+              " ▒███         ▒███    ▒███  ▒███  ███    ▒███▒▒███     ███  ▒███  ▒▒█████   ",
+              " █████        █████   █████ █████▒▒█████████  ▒▒▒███████▒   █████  ▒▒█████  ",
+              " ▒▒▒▒▒        ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒     ▒▒▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒  ",
+              "  ███████████  ███████████   ██████████   █████████   █████   ████",
+              " ▒▒███▒▒▒▒▒███▒▒███▒▒▒▒▒███ ▒▒███▒▒▒▒▒█  ███▒▒▒▒▒███ ▒▒███   ███▒ ",
+              "  ▒███    ▒███ ▒███    ▒███  ▒███  █ ▒  ▒███    ▒███  ▒███  ███   ",
+              "  ▒██████████  ▒██████████   ▒██████    ▒███████████  ▒███████    ",
+              "  ▒███▒▒▒▒▒███ ▒███▒▒▒▒▒███  ▒███▒▒█    ▒███▒▒▒▒▒███  ▒███▒▒███   ",
+              "  ▒███    ▒███ ▒███    ▒███  ▒███    ▒█ ▒███    ▒███  ▒███ ▒▒███  ",
+              "  ███████████  █████   █████ ██████████ █████   █████ █████ ▒▒████",
+              "  ▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒",
+            };
+
             ConsoleColor[] colors =
             {
                 ConsoleColor.Red,
@@ -61,13 +83,24 @@ namespace PB
 
                 Console.ForegroundColor = colors[flash % colors.Length];
 
-                foreach (string line in title)
+                if (fullscreen)
                 {
-                    Console.WriteLine(line);
-                    Thread.Sleep(50);
+                    foreach (string line in title)
+                    {
+                        Console.WriteLine(line);
+                        Thread.Sleep(50);
+                    }
+                    Thread.Sleep(100);
                 }
-
-                Thread.Sleep(100);
+                else
+                {
+                    foreach (string line in title2)
+                    {
+                        Console.WriteLine(line);
+                        Thread.Sleep(25);
+                    }
+                    Thread.Sleep(100);
+                }
 
             }
 
@@ -103,6 +136,8 @@ namespace PB
                 Console.ResetColor();
 
                 Console.WriteLine("3. How to Play");
+
+                Console.WriteLine("4. Options");
 
                 Console.WriteLine();
                 Console.WriteLine("Choose an option: ");
@@ -147,6 +182,10 @@ namespace PB
 
                     case 3:
                         HowToPlay();
+                        break;
+
+                    case 4:
+                        Options();
                         break;
 
                     default:
@@ -208,6 +247,43 @@ namespace PB
             Console.WriteLine("Press Enter to return to the Main Menu.");
             Console.ResetColor();
             Console.ReadLine();
+            MainMenu();
+        }
+
+        public static void Options()
+        {
+            Console.Clear();
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("1: Toggle fullscreen");
+            Console.WriteLine("0: Return to menu");
+            bool options = true;
+            while (options)
+            {
+                int choice = Convert.ToInt32(Console.ReadLine());
+                switch (choice)
+                {
+                    case 1:
+                        if (fullscreen)
+                        {
+                            UnFullScreen();
+                            fullscreen = false;
+                        }
+                        else
+                        {
+                            FullScreen();
+                            fullscreen = true;
+                        }
+                            break;
+                    case 0:
+                        options = false;
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid Input");
+                        break;
+                }
+            }
+            
             MainMenu();
         }
 
@@ -2397,6 +2473,67 @@ namespace PB
                     Win(); 
                     break;
             }
+        }
+
+
+        //source for this method https://learn.microsoft.com/en-us/answers/questions/1275773/how-to-resize-a-console-app-in-c-windows-terminal
+        static void FullScreen()
+        {
+            // Import the necessary functions from user32.dll
+            [DllImport("user32.dll")]
+            static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")]
+            static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+            [DllImport("user32.dll")]
+            static extern bool GetWindowRect(IntPtr hWnd, out Rect lpRect);
+            [DllImport("user32.dll")]
+            static extern bool MoveWindow(IntPtr hWnd, int x, int y, int nWidth, int nHeight, bool bRepaint);
+            // Constants for the ShowWindow function
+            const int SW_MAXIMIZE = 3;
+            // Get the handle of the console window
+            IntPtr consoleWindowHandle = GetForegroundWindow();
+            // Maximize the console window
+            ShowWindow(consoleWindowHandle, SW_MAXIMIZE);
+            // Get the screen size
+            Rect screenRect;
+            GetWindowRect(consoleWindowHandle, out screenRect);
+            // Resize and reposition the console window to fill the screen
+            int width = screenRect.Right - screenRect.Left;
+            int height = screenRect.Bottom - screenRect.Top;
+            MoveWindow(consoleWindowHandle, screenRect.Left, screenRect.Top, width, height, true);
+        }
+        static void UnFullScreen()
+        {
+            // Import the necessary functions from user32.dll
+            [DllImport("user32.dll")]
+            static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")]
+            static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+            [DllImport("user32.dll")]
+            static extern bool GetWindowRect(IntPtr hWnd, out Rect lpRect);
+            [DllImport("user32.dll")]
+            static extern bool MoveWindow(IntPtr hWnd, int x, int y, int nWidth, int nHeight, bool bRepaint);
+            // Constants for the ShowWindow function
+            const int SW_MAXIMIZE = 1;
+            // Get the handle of the console window
+            IntPtr consoleWindowHandle = GetForegroundWindow();
+            // Maximize the console window
+            ShowWindow(consoleWindowHandle, SW_MAXIMIZE);
+            // Get the screen size
+            Rect screenRect;
+            GetWindowRect(consoleWindowHandle, out screenRect);
+            // Resize and reposition the console window to fill the screen
+            int width = screenRect.Right - screenRect.Left;
+            int height = screenRect.Bottom - screenRect.Top;
+            MoveWindow(consoleWindowHandle, screenRect.Left, screenRect.Top, width, height, true);
+        }
+        // Structure used by GetWindowRect
+        struct Rect
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
         }
     }
 }
