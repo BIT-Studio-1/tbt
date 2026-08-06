@@ -11,7 +11,7 @@ namespace PB
 {
     internal class Program
     {
-
+        static bool fullscreen = false;
         static bool flowers = false;
         static bool screwdriver = false;
         static bool shiv = false;
@@ -26,7 +26,7 @@ namespace PB
         // =========================
         static void Main(string[] args)
         {
-            FullScreen();
+            //FullScreen();
             MainMenu();
         }
 
@@ -47,6 +47,26 @@ namespace PB
               " ▒▒▒▒▒        ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒     ▒▒▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒"
             };
 
+            string[] title2 =
+            {
+              " ███████████  ███████████   █████  █████████     ███████    ██████   █████  ",
+              "▒▒███▒▒▒▒▒███▒▒███▒▒▒▒▒███ ▒▒███  ███▒▒▒▒▒███  ███▒▒▒▒▒███ ▒▒██████ ▒▒███   ",
+              " ▒███    ▒███ ▒███    ▒███  ▒███ ▒███    ▒▒▒  ███     ▒▒███ ▒███▒███ ▒███   ",
+              " ▒██████████  ▒██████████   ▒███ ▒▒█████████ ▒███      ▒███ ▒███▒▒███▒███   ",
+              " ▒███▒▒▒▒▒▒   ▒███▒▒▒▒▒███  ▒███  ▒▒▒▒▒▒▒▒███▒███      ▒███ ▒███ ▒▒██████   ",
+              " ▒███         ▒███    ▒███  ▒███  ███    ▒███▒▒███     ███  ▒███  ▒▒█████   ",
+              " █████        █████   █████ █████▒▒█████████  ▒▒▒███████▒   █████  ▒▒█████  ",
+              " ▒▒▒▒▒        ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒     ▒▒▒▒▒▒▒    ▒▒▒▒▒    ▒▒▒▒▒  ",
+              "  ███████████  ███████████   ██████████   █████████   █████   ████",
+              " ▒▒███▒▒▒▒▒███▒▒███▒▒▒▒▒███ ▒▒███▒▒▒▒▒█  ███▒▒▒▒▒███ ▒▒███   ███▒ ",
+              "  ▒███    ▒███ ▒███    ▒███  ▒███  █ ▒  ▒███    ▒███  ▒███  ███   ",
+              "  ▒██████████  ▒██████████   ▒██████    ▒███████████  ▒███████    ",
+              "  ▒███▒▒▒▒▒███ ▒███▒▒▒▒▒███  ▒███▒▒█    ▒███▒▒▒▒▒███  ▒███▒▒███   ",
+              "  ▒███    ▒███ ▒███    ▒███  ▒███    ▒█ ▒███    ▒███  ▒███ ▒▒███  ",
+              "  ███████████  █████   █████ ██████████ █████   █████ █████ ▒▒████",
+              "  ▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒▒ ▒▒▒▒▒   ▒▒▒▒",
+            };
+
             ConsoleColor[] colors =
             {
                 ConsoleColor.Red,
@@ -63,13 +83,24 @@ namespace PB
 
                 Console.ForegroundColor = colors[flash % colors.Length];
 
-                foreach (string line in title)
+                if (fullscreen)
                 {
-                    Console.WriteLine(line);
-                    Thread.Sleep(50);
+                    foreach (string line in title)
+                    {
+                        Console.WriteLine(line);
+                        Thread.Sleep(50);
+                    }
+                    Thread.Sleep(100);
                 }
-
-                Thread.Sleep(100);
+                else
+                {
+                    foreach (string line in title2)
+                    {
+                        Console.WriteLine(line);
+                        Thread.Sleep(25);
+                    }
+                    Thread.Sleep(100);
+                }
 
             }
 
@@ -105,6 +136,8 @@ namespace PB
                 Console.ResetColor();
 
                 Console.WriteLine("3. How to Play");
+
+                Console.WriteLine("4. Options");
 
                 Console.WriteLine();
                 Console.WriteLine("Choose an option: ");
@@ -149,6 +182,10 @@ namespace PB
 
                     case 3:
                         HowToPlay();
+                        break;
+
+                    case 4:
+                        Options();
                         break;
 
                     default:
@@ -207,6 +244,31 @@ namespace PB
             Console.WriteLine();
 
             Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Press Enter to return to the Main Menu.");
+            Console.ResetColor();
+            Console.ReadLine();
+            MainMenu();
+        }
+
+        public static void Options()
+        {
+            Console.Clear();
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("Enable fullscreen? 1 - yes, 2 - no");
+            int choice = Convert.ToInt32(Console.ReadLine());
+            switch (choice)
+            {
+                case 1:
+                    FullScreen();
+                    fullscreen = true;
+                    break;
+                case 2:
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid Input");
+                    break;             
+            }
             Console.WriteLine("Press Enter to return to the Main Menu.");
             Console.ResetColor();
             Console.ReadLine();
