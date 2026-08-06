@@ -244,7 +244,7 @@ namespace PB
             invalidInput = false;
             Console.Clear();
 
-            if (TypeText("You have been convicted of watching anime on an illegal website."))
+            if (TypeTexts("You have been convicted of watching anime on an illegal website."))
             {
                 SkipToCell();
                 return;
@@ -259,7 +259,7 @@ namespace PB
             Console.WriteLine();
             Thread.Sleep(1000);
 
-            if (TypeText("The Judge has committed you to 25 life sentences due to your severe crime"))
+            if (TypeTexts("The Judge has committed you to 25 life sentences due to your severe crime"))
             {
                 SkipToCell();
                 return;
@@ -274,7 +274,7 @@ namespace PB
             Console.WriteLine();
             Thread.Sleep(1000);
 
-            if (TypeText("You were sent to the most hardcore prison within the area"))
+            if (TypeTexts("You were sent to the most hardcore prison within the area"))
             {
                 SkipToCell();
                 return;
@@ -294,7 +294,7 @@ namespace PB
 
             Console.ForegroundColor = ConsoleColor.DarkCyan;
 
-            if (TypeText("      -------------Outcast Juvenile Holding Center-------------"))
+            if (TypeTexts("      -------------Outcast Juvenile Holding Center-------------"))
             {
                 SkipToCell();
                 return;
@@ -326,7 +326,7 @@ namespace PB
 // READ KEYS IF ENTER
 //=========================
 
-public static bool TypeText(string text)
+public static bool TypeTexts(string text)
 {
     foreach (char character in text)
     {
