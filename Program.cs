@@ -1068,7 +1068,7 @@ namespace PB
                 Console.ResetColor();
                 Console.WriteLine("");
                 TypeText("Welcome to the Casino!");
-                TypeText("Here you can play roulette or blackjack");
+                TypeText("Here you can play roulette, blackjack or ride the bus");
                 TypeText("What would you like to do?");
                 Thread.Sleep(100);
                 Console.WriteLine("1:\tRoulette");
@@ -1915,6 +1915,21 @@ namespace PB
                                 {
                                     TypeText("That is correct!!");
                                     TypeText("Would you like to continue to the next round or cash out?");
+                                    TypeText("1:\tContinue");
+                                    TypeText("2:\tCash out");
+                                    int secondChoice = Convert.ToInt32(Console.ReadLine());
+                                    switch (secondChoice)
+                                    {
+                                        case 1:
+                                            Ride2();
+                                            break;
+                                        case 2:
+                                            money += betRide;
+                                            break;
+                                        default:
+                                            Console.WriteLine("Invalid choice");
+                                            break;
+                                    }
                                 }
                                 else
                                 {
@@ -1927,11 +1942,26 @@ namespace PB
                                 break;
                             case 2:
                                 Console.Clear();
-                                colourChoice = "red";
+                                colourChoice = "black";
                                 if (colourChoice == firstColour)
                                 {
                                     TypeText("That is correct!!");
                                     TypeText("Would you like to continue to the next round or cash out?");
+                                    TypeText("1:\tContinue");
+                                    TypeText("2:\tCash out");
+                                    int secondChoice = Convert.ToInt32(Console.ReadLine());
+                                    switch (secondChoice)
+                                    {
+                                        case 1:
+                                            Ride2();
+                                            break;
+                                        case 2:
+                                            money += betRide;
+                                            break;
+                                        default:
+                                            Console.WriteLine("Invalid choice");
+                                            break;
+                                    }
                                 }
                                 else
                                 {
@@ -1956,6 +1986,10 @@ namespace PB
                         break;
                 }
             } 
+        }
+        public static void Ride2()
+        {
+            Console.Clear();
         }
 
         // =========================
