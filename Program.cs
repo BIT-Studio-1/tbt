@@ -213,56 +213,175 @@ namespace PB
 
 
         // =========================
-        // INTRO SCENE
+        // INTRO SCENE WITH SKIP OPTION
         // =========================
         static void Intro()
+{
+    bool invalidInput = true;
+
+    Console.WriteLine("Would you like to skip the intro");
+    Console.WriteLine("1. Yes");
+    Console.WriteLine("2. No");
+
+    while (invalidInput)
+    {
+        string input = Console.ReadLine();
+
+        if (!int.TryParse(input, out int choice))
         {
-            bool invalidInput = true;
-            invalidInput = true;
-            Console.WriteLine("Would you like to skip the intro");
-            Console.WriteLine("1. Yes");
-            Console.WriteLine("2. No");
-            while (invalidInput == true)
+            Console.WriteLine("Invalid input");
+            continue;
+        }
+
+        if (choice == 1)
+        {
+            invalidInput = false;
+            Console.Clear();
+            Cell();
+        }
+        else if (choice == 2)
+        {
+            invalidInput = false;
+            Console.Clear();
+
+            if (TypeText("You have been convicted of watching anime on an illegal website."))
             {
-                int choice = Convert.ToInt32(Console.ReadLine());
-                if (choice == 1)
-                {
-                    invalidInput = false;
-                    Console.Clear();
-                    Cell();
-                }
-                if (choice == 2)
-                {
-                    invalidInput = false;
-                    Console.Clear();
-                    TypeText("You have been convicted of watching anime on an illegal website.");
-                    Console.WriteLine();
-                    Thread.Sleep(1000);
-                    TypeText("The Judge has committed you to 25 life sentences due to your severe crime");
-                    Console.WriteLine();
-                    Thread.Sleep(1000);
-                    TypeText("You were sent to the most hardcore prison within the area");
-                    Thread.Sleep(1000);
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
 
-                    Thread.Sleep(100);
-                    Console.WriteLine("");
-                    Console.WriteLine("");
+            if (DelayWithSkip(1000))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
+            Thread.Sleep(1000);
 
-                    Console.ForegroundColor = ConsoleColor.DarkCyan;
-                    TypeText("      -------------Outcast Juvenile Holding Center-------------");
-                    Thread.Sleep(1000);
-                    Console.ResetColor();
+            if (TypeText("The Judge has committed you to 25 life sentences due to your severe crime"))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
 
-                    Console.WriteLine("");
-                    Cell();
-                }
-                else
-                {
-                    Console.WriteLine("Invalid input");
-                }
+            if (DelayWithSkip(1000))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
+            Thread.Sleep(1000);
+
+            if (TypeText("You were sent to the most hardcore prison within the area"))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
+
+            if (DelayWithSkip(1000))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
+            Thread.Sleep(1000);
+
+            Console.WriteLine();
+            Console.WriteLine();
+
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+
+            if (TypeText("      -------------Outcast Juvenile Holding Center-------------"))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
+
+            if (DelayWithSkip(1000))
+            {
+                SkipToCell();
+                return;
+            }
+            Console.WriteLine();
+            Thread.Sleep(1000);
+
+            Console.ResetColor();
+
+            Console.WriteLine();
+
+            Cell();
+        }
+        else
+        {
+            Console.WriteLine("Invalid input");
+        }
+    }
+}
+
+//=========================
+// READ KEYS IF ENTER
+//=========================
+
+public static bool TypeText(string text)
+{
+    foreach (char character in text)
+    {
+        if (Console.KeyAvailable)
+        {
+            ConsoleKeyInfo key = Console.ReadKey(true);
+
+            if (key.Key == ConsoleKey.Enter)
+            {
+                return true;
             }
         }
 
+        Console.Write(character);
+        Thread.Sleep(30);
+    }
+
+    return false;
+}
+
+//========================
+// DELAY WITH SKIP OPTION
+//========================
+
+public static bool DelayWithSkip(int milliseconds)
+{
+    var endTime = DateTime.Now.AddMilliseconds(milliseconds);
+
+    while (DateTime.Now < endTime)
+    {
+        if (Console.KeyAvailable)
+        {
+            ConsoleKeyInfo key = Console.ReadKey(true);
+
+            if (key.Key == ConsoleKey.Enter)
+            {
+                return true;
+            }
+        }
+
+        Thread.Sleep(10);
+    }
+
+    return false;
+}
+
+//========================
+// SKIP DIALOGUE TO CELL
+//========================
+
+public static void SkipToCell()
+{
+    Console.Clear();
+    Cell();
+}
         // =========================
         // TYPEWRITER EFFECT
         // =========================
