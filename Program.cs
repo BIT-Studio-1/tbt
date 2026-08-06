@@ -1783,72 +1783,179 @@ namespace PB
         }
         public static void Ride()
         {
-            List<string> deckOfCards = new List<string>()
+            bool inRide = true;
+            while (inRide)
             {
-                "Ace of Spades",
-                "2 of Spades",
-                "3 of Spades",
-                "4 of Spades",
-                "5 of Spades",
-                "6 of Spades",
-                "7 of Spades",
-                "8 of Spades",
-                "9 of Spades",
-                "10 of Spades",
-                "Jack of Spades",
-                "Queen of Spades",
-                "King of Spades",
-                "Ace of Clubs",
-                "2 of Clubs",
-                "3 of Clubs",
-                "4 of Clubs",
-                "5 of Clubs",
-                "6 of Clubs",
-                "7 of Clubs",
-                "8 of Clubs",
-                "9 of Clubs",
-                "10 of Clubs",
-                "Jack of Clubs",
-                "Queen of Clubs",
-                "King of Clubs",
-                "Ace of Hearts",
-                "2 of Hearts",
-                "3 of Hearts",
-                "4 of Hearts",
-                "5 of Hearts",
-                "6 of Hearts",
-                "7 of Hearts",
-                "8 of Hearts",
-                "9 of Hearts",
-                "10 of Hearts",
-                "Jack of Hearts",
-                "Queen of Hearts",
-                "King of Hearts",
-                "Ace of Diamonds",
-                "2 of Diamonds",
-                "3 of Diamonds",
-                "4 of Diamonds",
-                "5 of Diamonds",
-                "6 of Diamonds",
-                "7 of Diamonds",
-                "8 of Diamonds",
-                "9 of Diamonds",
-                "10 of Diamonds",
-                "Jack of Diamonds",
-                "Queen of Diamonds",
-                "King of Diamonds",
-            };
-            Random rand = new Random();
-            int randIndex = rand.Next(0, deckOfCards.Count);
-            string firstCard = deckOfCards[randIndex];
-            Console.WriteLine(firstCard);
-            deckOfCards.Remove(firstCard);
-            foreach (string card in  deckOfCards)
-            {
-                Console.WriteLine(card);
-            }
-            Console.ReadLine();
-            
+                //Explains the rules
+                Console.Clear();
+                TypeText("");
+                TypeText("How to play Ride the Bus:");
+                TypeText("There will be four different rounds.");
+                TypeText("If you pass the round you can leave or continue to the next round.");
+                TypeText("");
+                TypeText("Red or Black - Guess the colour of a randomly selected card. Get it right and you x2 your money.");
+                TypeText("");
+                TypeText("Higher or Lower - A new card will be randomly selected, you have to guess if this card will be higher or lower than the previous card. Equal counts as wrong. Get it right and you x3 your money.");
+                TypeText("");
+                TypeText("Inside or Outside - Guess if the next card's value fall strictly between the first two cards. Get it right and you x4 your money");
+                TypeText("");
+                TypeText("Guess the Suit - Guess the exact suit of the next card. (hearts, diamonds, clubs, spades) Get it right you x20 your money");
+                Thread.Sleep(100);
+                Console.WriteLine("1:\tPlay Ride the Bus");
+                Thread.Sleep(100);
+                Console.WriteLine("2:\tGo Back");
+                int rideMenu = Convert.ToInt32(Console.ReadLine());
+                switch (rideMenu)
+                {
+                    case 1:
+                        Console.Clear();
+                        // Added a list that contains a deck of cards without the joker.
+                        List<string> deckOfCards = new List<string>()
+                        {
+                            "Ace of Spades",
+                            "2 of Spades",
+                            "3 of Spades",
+                            "4 of Spades",
+                            "5 of Spades",
+                            "6 of Spades",
+                            "7 of Spades",
+                            "8 of Spades",
+                            "9 of Spades",
+                            "10 of Spades",
+                            "Jack of Spades",
+                            "Queen of Spades",
+                            "King of Spades",
+                            "Ace of Clubs",
+                            "2 of Clubs",
+                            "3 of Clubs",
+                            "4 of Clubs",
+                            "5 of Clubs",
+                            "6 of Clubs",
+                            "7 of Clubs",
+                            "8 of Clubs",
+                            "9 of Clubs",
+                            "10 of Clubs",
+                            "Jack of Clubs",
+                            "Queen of Clubs",
+                            "King of Clubs",
+                            "Ace of Hearts",
+                            "2 of Hearts",
+                            "3 of Hearts",
+                            "4 of Hearts",
+                            "5 of Hearts",
+                            "6 of Hearts",
+                            "7 of Hearts",
+                            "8 of Hearts",
+                            "9 of Hearts",
+                            "10 of Hearts",
+                            "Jack of Hearts",
+                            "Queen of Hearts",
+                            "King of Hearts",
+                            "Ace of Diamonds",
+                            "2 of Diamonds",
+                            "3 of Diamonds",
+                            "4 of Diamonds",
+                            "5 of Diamonds",
+                            "6 of Diamonds",
+                            "7 of Diamonds",
+                            "8 of Diamonds",
+                            "9 of Diamonds",
+                            "10 of Diamonds",
+                            "Jack of Diamonds",
+                            "Queen of Diamonds",
+                            "King of Diamonds",
+                        };
+                        //randomly chooses a card out of the list
+                        Random rand = new Random();
+                        int randIndexOne = rand.Next(0, deckOfCards.Count);
+                        string firstCard = deckOfCards[randIndexOne];
+                        string firstColour = null;
+                        if (randIndexOne > 25)
+                        {
+                            firstColour = "red";
+                        }
+                        else
+                        {
+                            firstColour = "black";
+                        }
+                        deckOfCards.Remove(firstCard);
+                        int betRide = 0;
+                        string colourChoice = null;
+                        bool betting = true;
+                        while (betting)
+                        {
+
+                            TypeText($"You have ${money}");
+                            TypeText("How much would you like to bet?");
+                            betRide = Convert.ToInt32(Console.ReadLine());
+                            if (betRide > money || betRide <= 0)
+                            {
+                                TypeText("Invalid bet");
+                                TypeText("Try again");
+
+                            }
+                            else
+                            {
+                                betting = false;
+                            }
+                        }
+                        Console.Clear();
+                        Console.WriteLine(firstCard);    //remove after finished ride the bus
+                        Console.WriteLine(firstColour);   //remove after finished ride the bus
+                        TypeText("ROUND ONE - GUESS THE COLOUR");
+                        TypeText("1.\tRed");
+                        TypeText("2.\tBlack");
+                        int firstChoice = Convert.ToInt32(Console.ReadLine());
+                        switch (firstChoice)
+                        {
+                            case 1:
+                                Console.Clear();
+                                colourChoice = "red";
+                                if (colourChoice == firstColour)
+                                {
+                                    TypeText("That is correct!!");
+                                    TypeText("Would you like to continue to the next round or cash out?");
+                                }
+                                else
+                                {
+                                    TypeText("That is incorrect.");
+                                    money -= betRide;
+                                    TypeText("Press 'Enter' to continue");
+                                    Console.ReadLine();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                Console.Clear();
+                                colourChoice = "red";
+                                if (colourChoice == firstColour)
+                                {
+                                    TypeText("That is correct!!");
+                                    TypeText("Would you like to continue to the next round or cash out?");
+                                }
+                                else
+                                {
+                                    TypeText("That is incorrect.");
+                                    money -= betRide;
+                                    TypeText("Press 'Enter' to continue");
+                                    Console.ReadLine();
+                                    break;
+                                }
+                                break;
+                            default:
+                                Console.WriteLine("Invalid choice");
+                                break;
+                        }
+                        break;
+                    case 2:
+                        Console.Clear();
+                        inRide = false;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice");
+                        break;
+                }
+            } 
         }
 
         // =========================
