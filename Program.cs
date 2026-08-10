@@ -1068,14 +1068,16 @@ namespace PB
                 Console.ResetColor();
                 Console.WriteLine("");
                 TypeText("Welcome to the Casino!");
-                TypeText("Here you can play roulette or blackjack");
+                TypeText("Here you can play roulette, blackjack or ride the bus");
                 TypeText("What would you like to do?");
                 Thread.Sleep(100);
                 Console.WriteLine("1:\tRoulette");
                 Thread.Sleep(100);
                 Console.WriteLine("2:\tBlackjack");
                 Thread.Sleep(100);
-                Console.WriteLine("3:\tBack to the Yard");
+                Console.WriteLine("3:\tRide The Bus");
+                Thread.Sleep(100);
+                Console.WriteLine("4:\tBack to the Yard");
                 action = Convert.ToInt32(Console.ReadLine());
                 switch (action)
                 {
@@ -1765,6 +1767,9 @@ namespace PB
                         break;
 
                     case 3:
+                        Ride();
+                        break;
+                    case 4:
                         inCasino = false;
                         Console.Clear();
                         Yard();
@@ -1775,6 +1780,582 @@ namespace PB
                 }
             }
 
+        }
+        public static void Ride()
+        {
+            bool inRide = true;
+            while (inRide)
+            {
+                //Explains the rules
+                Console.Clear();
+                TypeText("");
+                TypeText("How to play Ride the Bus:");
+                TypeText("There will be four different rounds.");
+                TypeText("If you pass the round you can leave or continue to the next round.");
+                TypeText("");
+                TypeText("Red or Black - Guess the colour of a randomly selected card. Get it right and you x2 your money.");
+                TypeText("");
+                TypeText("Higher or Lower - A new card will be randomly selected, you have to guess if this card will be higher or lower than the previous card. Equal counts as wrong. Get it right and you x3 your money.");
+                TypeText("");
+                TypeText("Inside or Outside - Guess if the next card's value fall strictly between the first two cards. Get it right and you x4 your money");
+                TypeText("");
+                TypeText("Guess the Suit - Guess the exact suit of the next card. (hearts, diamonds, clubs, spades) Get it right you x20 your money");
+                Thread.Sleep(100);
+                Console.WriteLine("1:\tPlay Ride the Bus");
+                Thread.Sleep(100);
+                Console.WriteLine("2:\tGo Back");
+                int rideMenu = Convert.ToInt32(Console.ReadLine());
+                switch (rideMenu)
+                {
+                    case 1:
+                        Console.Clear();
+                        // Added a list that contains a deck of cards without the joker.
+                        List<string> deckOfCards = new List<string>()
+                        {
+                            "Ace of Spades",
+                            "2 of Spades",
+                            "3 of Spades",
+                            "4 of Spades",
+                            "5 of Spades",
+                            "6 of Spades",
+                            "7 of Spades",
+                            "8 of Spades",
+                            "9 of Spades",
+                            "10 of Spades",
+                            "Jack of Spades",
+                            "Queen of Spades",
+                            "King of Spades",
+                            "Ace of Clubs",
+                            "2 of Clubs",
+                            "3 of Clubs",
+                            "4 of Clubs",
+                            "5 of Clubs",
+                            "6 of Clubs",
+                            "7 of Clubs",
+                            "8 of Clubs",
+                            "9 of Clubs",
+                            "10 of Clubs",
+                            "Jack of Clubs",
+                            "Queen of Clubs",
+                            "King of Clubs",
+                            "Ace of Hearts",
+                            "2 of Hearts",
+                            "3 of Hearts",
+                            "4 of Hearts",
+                            "5 of Hearts",
+                            "6 of Hearts",
+                            "7 of Hearts",
+                            "8 of Hearts",
+                            "9 of Hearts",
+                            "10 of Hearts",
+                            "Jack of Hearts",
+                            "Queen of Hearts",
+                            "King of Hearts",
+                            "Ace of Diamonds",
+                            "2 of Diamonds",
+                            "3 of Diamonds",
+                            "4 of Diamonds",
+                            "5 of Diamonds",
+                            "6 of Diamonds",
+                            "7 of Diamonds",
+                            "8 of Diamonds",
+                            "9 of Diamonds",
+                            "10 of Diamonds",
+                            "Jack of Diamonds",
+                            "Queen of Diamonds",
+                            "King of Diamonds",
+                        };
+                        //randomly chooses a card out of the list
+                        Random rand = new Random();
+                        int randIndexOne = rand.Next(0, deckOfCards.Count);
+                        string firstCard = deckOfCards[randIndexOne];
+                        string firstColour = null;
+                        if (randIndexOne > 25)
+                        {
+                            firstColour = "red";
+                        }
+                        else
+                        {
+                            firstColour = "black";
+                        }
+                        deckOfCards.Remove(firstCard);
+                        int betRide = 0;
+                        string colourChoice = null;
+                        bool betting = true;
+                        while (betting)
+                        {
+
+                            TypeText($"You have ${money}");
+                            TypeText("How much would you like to bet?");
+                            betRide = Convert.ToInt32(Console.ReadLine());
+                            if (betRide > money || betRide <= 0)
+                            {
+                                TypeText("Invalid bet");
+                                TypeText("Try again");
+
+                            }
+                            else
+                            {
+                                betting = false;
+                            }
+                        }
+                        Console.Clear();
+                        TypeText("ROUND ONE - GUESS THE COLOUR");
+                        TypeText("1.\tRed");
+                        TypeText("2.\tBlack");
+                        int firstChoice = Convert.ToInt32(Console.ReadLine());
+                        switch (firstChoice)
+                        {
+                            case 1:
+                                Console.Clear();
+                                colourChoice = "red";
+                                if (colourChoice == firstColour)
+                                {
+                                    TypeText("That is correct!!");
+                                    TypeText("Would you like to continue to the next round or cash out?");
+                                    TypeText("1.\tNext round");
+                                    TypeText("2.\tCash out");
+                                    int secondChoice = Convert.ToInt32(Console.ReadLine());
+                                    if (secondChoice == 1)
+                                    {
+                                        //randomly chooses a card out of the list
+                                        int randIndexTwo = rand.Next(0, deckOfCards.Count);
+                                        string secondCard = deckOfCards[randIndexTwo];
+
+                                        bool higher = false;
+                                        bool lower = false;
+                                        int firstCardNum = 0;
+                                        int secondCardNum = 0;
+                                        if (firstCard.Contains("Ace"))
+                                        {
+                                            firstCardNum = 14;
+                                        }
+                                        if (firstCard.Contains("King"))
+                                        {
+                                            firstCardNum = 13;
+                                        }
+                                        if (firstCard.Contains("Queen"))
+                                        {
+                                            firstCardNum = 12;
+                                        }
+                                        if (firstCard.Contains("Jack"))
+                                        {
+                                            firstCardNum = 11;
+                                        }
+                                        if (firstCard.Contains("10"))
+                                        {
+                                            firstCardNum = 10;
+                                        }
+                                        if (firstCard.Contains("9"))
+                                        {
+                                            firstCardNum = 9;
+                                        }
+                                        if (firstCard.Contains("8"))
+                                        {
+                                            firstCardNum = 8;
+                                        }
+                                        if (firstCard.Contains("7"))
+                                        {
+                                            firstCardNum = 7;
+                                        }
+                                        if (firstCard.Contains("6"))
+                                        {
+                                            firstCardNum = 6;
+                                        }
+                                        if (firstCard.Contains("5"))
+                                        {
+                                            firstCardNum = 5;
+                                        }
+                                        if (firstCard.Contains("4"))
+                                        {
+                                            firstCardNum = 4;
+                                        }
+                                        if (firstCard.Contains("3"))
+                                        {
+                                            firstCardNum = 3;
+                                        }
+                                        if (firstCard.Contains("2"))
+                                        {
+                                            firstCardNum = 2;
+                                        }
+                                        if (secondCard.Contains("Ace"))
+                                        {
+                                            secondCardNum = 14;
+                                        }
+                                        if (secondCard.Contains("King"))
+                                        {
+                                            secondCardNum = 13;
+                                        }
+                                        if (secondCard.Contains("Queen"))
+                                        {
+                                            secondCardNum = 12;
+                                        }
+                                        if (secondCard.Contains("Jack"))
+                                        {
+                                            secondCardNum = 11;
+                                        }
+                                        if (secondCard.Contains("10"))
+                                        {
+                                            secondCardNum = 10;
+                                        }
+                                        if (secondCard.Contains("9"))
+                                        {
+                                            secondCardNum = 9;
+                                        }
+                                        if (secondCard.Contains("8"))
+                                        {
+                                            secondCardNum = 8;
+                                        }
+                                        if (secondCard.Contains("7"))
+                                        {
+                                            secondCardNum = 7;
+                                        }
+                                        if (secondCard.Contains("6"))
+                                        {
+                                            secondCardNum = 6;
+                                        }
+                                        if (secondCard.Contains("5"))
+                                        {
+                                            secondCardNum = 5;
+                                        }
+                                        if (secondCard.Contains("4"))
+                                        {
+                                            secondCardNum = 4;
+                                        }
+                                        if (secondCard.Contains("3"))
+                                        {
+                                            secondCardNum = 3;
+                                        }
+                                        if (secondCard.Contains("2"))
+                                        {
+                                            secondCardNum = 2;
+                                        }
+                                        if (secondCardNum > firstCardNum)
+                                        {
+                                            higher = true;
+                                        }
+                                        else
+                                        {
+                                            lower = true;
+                                        }
+                                        TypeText("ROUND TWO - HIGHER OR LOWER");
+                                        TypeText($"Your first card was {firstCard}, is the next card higher or lower than your first card");
+                                        TypeText("1.\tHigher");
+                                        TypeText("2.\tLower");
+                                        int thirdChoice = Convert.ToInt32(Console.ReadLine());
+                                        switch (thirdChoice)
+                                        {
+                                            case 1:
+                                                {
+                                                    if (higher)
+                                                    {
+                                                        TypeText("That is correct!!");
+                                                        TypeText("Would you like to continue to the next round or cash out?");
+                                                        TypeText("1.\tNext round");
+                                                        TypeText("2.\tCash out");
+                                                        int fourthChoice = Convert.ToInt32(Console.ReadLine());
+                                                        if (fourthChoice == 1)
+                                                        {
+                                                            TypeText("There is no next round yet");
+                                                        }
+                                                        else
+                                                        {
+                                                            betRide = betRide + betRide;
+                                                            money += betRide;
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        TypeText("That is incorrect.");
+                                                        money -= betRide;
+                                                        TypeText("Press 'Enter' to continue");
+                                                        Console.ReadLine();
+                                                        break;
+                                                    }
+                                                    break;
+                                                }
+                                            case 2:
+                                                {
+                                                    if (lower)
+                                                    {
+                                                        TypeText("That is correct!!");
+                                                        TypeText("Would you like to continue to the next round or cash out?");
+                                                        TypeText("1.\tNext round");
+                                                        TypeText("2.\tCash out");
+                                                        int fourthChoice = Convert.ToInt32(Console.ReadLine());
+                                                        if (fourthChoice == 1)
+                                                        {
+                                                            TypeText("There is no next round yet");
+                                                        }
+                                                        else
+                                                        {
+                                                            betRide = betRide + betRide;
+                                                            money += betRide;
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        TypeText("That is incorrect.");
+                                                        money -= betRide;
+                                                        TypeText("Press 'Enter' to continue");
+                                                        Console.ReadLine();
+                                                        break;
+                                                    }
+                                                    break;
+                                                }
+                                            default:
+                                                {
+                                                    Console.WriteLine("Invalid choice");
+                                                    break;
+                                                }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        money += betRide;
+                                    }
+                                }
+                                else
+                                {
+                                    TypeText("That is incorrect.");
+                                    money -= betRide;
+                                    TypeText("Press 'Enter' to continue");
+                                    Console.ReadLine();
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                Console.Clear();
+                                colourChoice = "black";
+                                if (colourChoice == firstColour)
+                                {
+                                    TypeText("That is correct!!");
+                                    TypeText("Would you like to continue to the next round or cash out?");
+                                    TypeText("1.\tNext round");
+                                    TypeText("2.\tCash out");
+                                    int secondChoice = Convert.ToInt32(Console.ReadLine());
+                                    if (secondChoice == 1)
+                                    {
+                                        //randomly chooses a card out of the list
+                                        int randIndexTwo = rand.Next(0, deckOfCards.Count);
+                                        string secondCard = deckOfCards[randIndexTwo];
+
+                                        bool higher = false;
+                                        bool lower = false;
+                                        int firstCardNum = 0;
+                                        int secondCardNum = 0;
+                                        if (firstCard.Contains("Ace"))
+                                        {
+                                            firstCardNum = 14;
+                                        }
+                                        if (firstCard.Contains("King"))
+                                        {
+                                            firstCardNum = 13;
+                                        }
+                                        if (firstCard.Contains("Queen"))
+                                        {
+                                            firstCardNum = 12;
+                                        }
+                                        if (firstCard.Contains("Jack"))
+                                        {
+                                            firstCardNum = 11;
+                                        }
+                                        if (firstCard.Contains("10"))
+                                        {
+                                            firstCardNum = 10;
+                                        }
+                                        if (firstCard.Contains("9"))
+                                        {
+                                            firstCardNum = 9;
+                                        }
+                                        if (firstCard.Contains("8"))
+                                        {
+                                            firstCardNum = 8;
+                                        }
+                                        if (firstCard.Contains("7"))
+                                        {
+                                            firstCardNum = 7;
+                                        }
+                                        if (firstCard.Contains("6"))
+                                        {
+                                            firstCardNum = 6;
+                                        }
+                                        if (firstCard.Contains("5"))
+                                        {
+                                            firstCardNum = 5;
+                                        }
+                                        if (firstCard.Contains("4"))
+                                        {
+                                            firstCardNum = 4;
+                                        }
+                                        if (firstCard.Contains("3"))
+                                        {
+                                            firstCardNum = 3;
+                                        }
+                                        if (firstCard.Contains("2"))
+                                        {
+                                            firstCardNum = 2;
+                                        }
+                                        if (secondCard.Contains("Ace"))
+                                        {
+                                            secondCardNum = 14;
+                                        }
+                                        if (secondCard.Contains("King"))
+                                        {
+                                            secondCardNum = 13;
+                                        }
+                                        if (secondCard.Contains("Queen"))
+                                        {
+                                            secondCardNum = 12;
+                                        }
+                                        if (secondCard.Contains("Jack"))
+                                        {
+                                            secondCardNum = 11;
+                                        }
+                                        if (secondCard.Contains("10"))
+                                        {
+                                            secondCardNum = 10;
+                                        }
+                                        if (secondCard.Contains("9"))
+                                        {
+                                            secondCardNum = 9;
+                                        }
+                                        if (secondCard.Contains("8"))
+                                        {
+                                            secondCardNum = 8;
+                                        }
+                                        if (secondCard.Contains("7"))
+                                        {
+                                            secondCardNum = 7;
+                                        }
+                                        if (secondCard.Contains("6"))
+                                        {
+                                            secondCardNum = 6;
+                                        }
+                                        if (secondCard.Contains("5"))
+                                        {
+                                            secondCardNum = 5;
+                                        }
+                                        if (secondCard.Contains("4"))
+                                        {
+                                            secondCardNum = 4;
+                                        }
+                                        if (secondCard.Contains("3"))
+                                        {
+                                            secondCardNum = 3;
+                                        }
+                                        if (secondCard.Contains("2"))
+                                        {
+                                            secondCardNum = 2;
+                                        }
+                                        if (secondCardNum > firstCardNum)
+                                        {
+                                            higher = true;
+                                        }
+                                        else
+                                        {
+                                            lower = true;
+                                        }
+                                        TypeText("ROUND TWO - HIGHER OR LOWER");
+                                        TypeText($"Your first card was {firstCard}, is the next card higher or lower than your first card");
+                                        TypeText("1.\tHigher");
+                                        TypeText("2.\tLower");
+                                        int thirdChoice = Convert.ToInt32(Console.ReadLine());
+                                        switch (thirdChoice)
+                                        {
+                                            case 1:
+                                                {
+                                                    if (higher)
+                                                    {
+                                                        TypeText("That is correct!!");
+                                                        TypeText("Would you like to continue to the next round or cash out?");
+                                                        TypeText("1.\tNext round");
+                                                        TypeText("2.\tCash out");
+                                                        int fourthChoice = Convert.ToInt32(Console.ReadLine());
+                                                        if (fourthChoice == 1)
+                                                        {
+                                                            TypeText("There is no next round yet");
+                                                        }
+                                                        else
+                                                        {
+                                                            betRide = betRide + betRide;
+                                                            money += betRide;
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        TypeText("That is incorrect.");
+                                                        money -= betRide;
+                                                        TypeText("Press 'Enter' to continue");
+                                                        Console.ReadLine();
+                                                        break;
+                                                    }
+                                                    break;
+                                                }
+                                            case 2:
+                                                {
+                                                    if (lower)
+                                                    {
+                                                        TypeText("That is correct!!");
+                                                        TypeText("Would you like to continue to the next round or cash out?");
+                                                        TypeText("1.\tNext round");
+                                                        TypeText("2.\tCash out");
+                                                        int fourthChoice = Convert.ToInt32(Console.ReadLine());
+                                                        if (fourthChoice == 1)
+                                                        {
+                                                            TypeText("There is no next round yet");
+                                                        }
+                                                        else
+                                                        {
+                                                            betRide = betRide + betRide;
+                                                            money += betRide;
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        TypeText("That is incorrect.");
+                                                        money -= betRide;
+                                                        TypeText("Press 'Enter' to continue");
+                                                        Console.ReadLine();
+                                                        break;
+                                                    }
+                                                    break;
+                                                }
+                                            default:
+                                                {
+                                                    Console.WriteLine("Invalid choice");
+                                                    break;
+                                                }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        money += betRide;
+                                    }
+                                }
+                                else
+                                {
+                                    TypeText("That is incorrect.");
+                                    money -= betRide;
+                                    TypeText("Press 'Enter' to continue");
+                                    Console.ReadLine();
+                                    break;
+                                }
+                                break;
+                            default:
+                                Console.WriteLine("Invalid choice");
+                                break;
+                        }
+                        break;
+                    case 2:
+                        Console.Clear();
+                        inRide = false;
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice");
+                        break;
+                }
+            }
         }
 
         // =========================
